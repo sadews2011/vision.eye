@@ -3778,7 +3778,7 @@ Widget loadPowered(BuildContext context) {
     cursor: SystemMouseCursors.click,
     child: GestureDetector(
       onTap: () {
-        launchUrl(Uri.parse('https://rustdesk.com'));
+        launchUrl(Uri.parse('https://eye.com'));
       },
       child: Opacity(
           opacity: 0.5,
@@ -4224,7 +4224,7 @@ List<String> getPrinterNames() {
   }
 }
 
-String _appName = '';
+String _appName = 'RemoteEYE.lk';
 String get appName {
   if (_appName.isEmpty) {
     _appName = bind.mainGetAppNameSync();
