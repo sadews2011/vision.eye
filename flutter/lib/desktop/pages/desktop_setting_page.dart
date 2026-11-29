@@ -75,7 +75,7 @@ class DesktopSettingPage extends StatefulWidget {
         bind.mainGetBuildinOption(key: kOptionHideNetworkSetting) != 'Y')
       SettingsTabKey.network,
     if (!bind.isIncomingOnly()) SettingsTabKey.display,
-    if (!bind.isDisableAccount()) SettingsTabKey.account,
+    // if (!bind.isDisableAccount()) SettingsTabKey.account,
     if (isWindows &&
         !bind.isDisableSettings() &&
         bind.mainGetBuildinOption(key: kOptionHideRemotePrinterSetting) != 'Y')
@@ -649,21 +649,21 @@ class _GeneralState extends State<_General> {
       ));
     }
 
-    if (!bind.isDisableAccount()) {
-      children.add(_OptionCheckBox(
-        context,
-        'note-at-conn-end-tip',
-        kOptionAllowAskForNoteAtEndOfConnection,
-        isServer: false,
-        optSetter: (key, value) async {
-          if (value && !gFFI.userModel.isLogin) {
-            final res = await loginDialog();
-            if (res != true) return;
-          }
-          await mainSetLocalBoolOption(key, value);
-        },
-      ));
-    }
+    // if (!bind.isDisableAccount()) {
+    //   children.add(_OptionCheckBox(
+    //     context,
+    //     'note-at-conn-end-tip',
+    //     kOptionAllowAskForNoteAtEndOfConnection,
+    //     isServer: false,
+    //     optSetter: (key, value) async {
+    //       if (value && !gFFI.userModel.isLogin) {
+    //         final res = await loginDialog();
+    //         if (res != true) return;
+    //       }
+    //       await mainSetLocalBoolOption(key, value);
+    //     },
+    //   ));
+    // }
     children.add(_OptionCheckBox(
       context,
       'Show monitor switch button on the main toolbar',
