@@ -1233,7 +1233,7 @@ pub async fn do_check_software_update() -> hbb_common::ResultType<()> {
 
 #[inline]
 pub fn get_app_name() -> String {
-    "RemoteEYE.lk".to_owned()
+    "RemoteEYE".to_owned()
 }
 #[inline]
 pub fn is_rustdesk() -> bool {
