@@ -92,10 +92,10 @@ BEGIN
             VALUE "CompanyName", "Center.lk (Pvt) Ltd" "\0"
             VALUE "FileDescription", "RemoteEYE.lk Remote Desktop" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "RemoteEYE.lk" "\0"
+            VALUE "InternalName", "RemoteEYE" "\0"
             VALUE "LegalCopyright", "Copyright © 2026 Center.lk (Pvt) Ltd. All rights reserved." "\0"
-            VALUE "OriginalFilename", "RemoteEYE.lk.exe" "\0"
-            VALUE "ProductName", "RemoteEYE.lk" "\0"
+            VALUE "OriginalFilename", "RemoteEYE.exe" "\0"
+            VALUE "ProductName", "RemoteEYE" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END
