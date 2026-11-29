@@ -481,7 +481,7 @@ jobs:
         if: env.UPLOAD_ARTIFACT == 'true' && matrix.job.arch == 'x86_64'
         run: |
           rm -rf ./rustdesk
-          python3 .\build.py --portable --flutter --skip-portable-pack --hwcodec --incoming-only ${{ matrix.job.build-args }}
+          python3 ./build.py --portable --flutter --skip-portable-pack --hwcodec --incoming-only ${{ matrix.job.build-args }}
           mv ./flutter/build/windows/${{ matrix.job.flutter-arch }}/runner/Release ./rustdesk
           pushd ./libs/portable
           python3 ./generate.py -f ../../rustdesk/ -o . -e ../../rustdesk/rustdesk.exe
