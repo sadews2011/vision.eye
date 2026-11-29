@@ -476,6 +476,18 @@ jobs:
           mkdir -p ./SignOutput
           mv ./target/release/rustdesk-portable-packer.exe ./SignOutput/RemoteEYE-${{ env.VERSION }}-${{ matrix.job.arch }}.exe
 
+      - name: Build Incoming-Only Client executable
+        shell: bash
+        if: env.UPLOAD_ARTIFACT == 'true' && matrix.job.arch == 'x86_64'
+        run: |
+          rm -rf ./rustdesk
+          python3 .\build.py --portable --flutter --skip-portable-pack --hwcodec --incoming-only ${{ matrix.job.build-args }}
+          mv ./flutter/build/windows/${{ matrix.job.flutter-arch }}/runner/Release ./rustdesk
+          pushd ./libs/portable
+          python3 ./generate.py -f ../../rustdesk/ -o . -e ../../rustdesk/rustdesk.exe
+          popd
+          mv ./target/release/rustdesk-portable-packer.exe ./SignOutput/RemoteEYE-Client-${{ env.VERSION }}-${{ matrix.job.arch }}.exe
+
       - name: Add MSBuild to PATH
         uses: microsoft/setup-msbuild@6fb02220983dee41ce7ae257b6f4d8f9bf5ed4ce # v2
         with:
